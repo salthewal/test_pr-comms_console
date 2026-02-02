@@ -1,0 +1,23 @@
+# Secrets - NEVER commit these
+.env
+*.key
+*.pem
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Generated reports (too large for GitHub)
+data/reports/*.csv
+data/reports/*.pdf
+data/reports/*.xlsx
+
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.bak

@@ -1,0 +1,30 @@
+{
+  "name": "Your Agent Name",
+  "description": "What this agent does in one sentence",
+  "type": "agent",
+  "status": "draft",
+  "tools": ["n8n"],
+  "schedule": "hourly",
+  "inputs": {
+    "description": "What data sources or triggers this agent monitors"
+  },
+  "outputs": {
+    "description": "What this agent produces or what actions it takes"
+  },
+  "approvals": {
+    "enabled": false,
+    "stages": ["author"],
+    "notifications": {
+      "channel": "slack",
+      "notify_on": ["pending_review", "approved", "rejected"]
+    }
+  },
+  "setup_steps": [
+    "Step 1: Set up required API keys in .env",
+    "Step 2: Configure settings in this file",
+    "Step 3: Import the n8n workflow",
+    "Step 4: Test with a manual run"
+  ],
+  "created": "2026-02-02",
+  "last_updated": "2026-02-02"
+}

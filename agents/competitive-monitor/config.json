@@ -1,0 +1,35 @@
+{
+  "name": "Competitive Monitor",
+  "description": "Tracks competitor PR activity and delivers daily digest to Slack",
+  "type": "agent",
+  "status": "draft",
+  "tools": ["n8n", "newsapi", "slack"],
+  "schedule": "daily",
+  "inputs": {
+    "description": "News API search filtered by competitor names and industry terms",
+    "competitors": ["competitor-1-name", "competitor-2-name", "competitor-3-name"],
+    "industry_terms": ["your-industry", "relevant-keyword"],
+    "sources": ["newsapi"]
+  },
+  "outputs": {
+    "description": "Daily Slack digest with competitor activity summary",
+    "slack_channel": "#pr-alerts",
+    "format": "daily-digest"
+  },
+  "approvals": {
+    "enabled": false,
+    "stages": ["author"],
+    "notifications": {
+      "channel": "slack",
+      "notify_on": ["pending_review", "approved", "rejected"]
+    }
+  },
+  "setup_steps": [
+    "Step 1: Ensure NEWSAPI_KEY is in .env file",
+    "Step 2: Replace competitor names and industry terms above",
+    "Step 3: Import and activate the n8n workflow",
+    "Step 4: Test with a manual run"
+  ],
+  "created": "2026-02-02",
+  "last_updated": "2026-02-02"
+}

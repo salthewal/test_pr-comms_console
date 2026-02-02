@@ -1,0 +1,44 @@
+{
+  "name": "Reporting",
+  "description": "Generates weekly and monthly PR performance reports automatically",
+  "type": "workflow",
+  "status": "draft",
+  "tools": ["n8n", "google-sheets", "google-workspace", "slack"],
+  "schedule": "weekly",
+  "steps": [
+    {"name": "Gather Data", "description": "Pull metrics from monitoring and campaign sheets"},
+    {"name": "Analyse", "description": "Calculate mentions, reach, sentiment, share of voice"},
+    {"name": "Generate Report", "description": "Create formatted report document"},
+    {"name": "Distribute", "description": "Send summary to Slack and stakeholders"}
+  ],
+  "inputs": {
+    "description": "Data from media monitoring, campaigns, and contact activity",
+    "data_sources": {
+      "media_mentions_sheet": "your-mentions-sheet-id",
+      "campaign_tracking_sheet": "your-campaign-sheet-id"
+    },
+    "reporting_periods": ["weekly", "monthly"]
+  },
+  "outputs": {
+    "description": "Formatted report with key PR metrics",
+    "report_format": "google-sheets",
+    "report_destination": "data/reports/",
+    "slack_channel": "#pr-reports"
+  },
+  "approvals": {
+    "enabled": false,
+    "stages": ["author"],
+    "notifications": {
+      "channel": "slack",
+      "notify_on": ["pending_review", "approved", "rejected"]
+    }
+  },
+  "setup_steps": [
+    "Step 1: Set up data source sheet IDs above",
+    "Step 2: Choose your reporting schedule",
+    "Step 3: Import the n8n workflow",
+    "Step 4: Test with a manual run for the current period"
+  ],
+  "created": "2026-02-02",
+  "last_updated": "2026-02-02"
+}

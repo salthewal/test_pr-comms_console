@@ -1,0 +1,38 @@
+{
+  "name": "Content Approval",
+  "description": "Draft -> review -> approve -> publish pipeline for PR content",
+  "type": "workflow",
+  "status": "draft",
+  "tools": ["n8n", "google-workspace", "slack"],
+  "schedule": "manual",
+  "steps": [
+    {"name": "Draft", "description": "Create or generate content"},
+    {"name": "Self-Review", "description": "Review draft for quality and accuracy"},
+    {"name": "Approve", "description": "Mark as approved or return for revision"},
+    {"name": "Publish", "description": "Send to distribution or publish"}
+  ],
+  "inputs": {
+    "description": "Draft content in Google Docs",
+    "content_types": ["press-release", "social-post", "blog-post", "statement"]
+  },
+  "outputs": {
+    "description": "Approved content ready for distribution",
+    "slack_channel": "#pr-approvals"
+  },
+  "approvals": {
+    "enabled": false,
+    "stages": ["author"],
+    "notifications": {
+      "channel": "slack",
+      "notify_on": ["pending_review", "approved", "rejected"]
+    }
+  },
+  "setup_steps": [
+    "Step 1: Configure Google Workspace (see config/google-workspace/)",
+    "Step 2: Set up a Slack channel for approval notifications",
+    "Step 3: Import the n8n workflow",
+    "Step 4: Test with a sample document"
+  ],
+  "created": "2026-02-02",
+  "last_updated": "2026-02-02"
+}

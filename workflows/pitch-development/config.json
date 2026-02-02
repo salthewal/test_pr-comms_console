@@ -1,0 +1,40 @@
+{
+  "name": "Pitch Development",
+  "description": "Research, draft, refine, and send personalised media pitches",
+  "type": "workflow",
+  "status": "draft",
+  "tools": ["n8n", "google-sheets", "google-workspace", "slack"],
+  "schedule": "manual",
+  "steps": [
+    {"name": "Research", "description": "Identify journalists and their interests"},
+    {"name": "Draft Pitch", "description": "Create personalised pitch based on research"},
+    {"name": "Refine", "description": "Review and polish the pitch"},
+    {"name": "Send", "description": "Deliver pitch via email"},
+    {"name": "Follow Up", "description": "Track responses and schedule follow-ups"}
+  ],
+  "inputs": {
+    "description": "Story angle, key messages, and target journalist segment",
+    "contacts_sheet": "your-contacts-sheet-id"
+  },
+  "outputs": {
+    "description": "Sent pitches with tracking for responses and follow-ups",
+    "tracking": "google-sheets",
+    "slack_channel": "#pr-alerts"
+  },
+  "approvals": {
+    "enabled": false,
+    "stages": ["author"],
+    "notifications": {
+      "channel": "slack",
+      "notify_on": ["pending_review", "approved", "rejected"]
+    }
+  },
+  "setup_steps": [
+    "Step 1: Ensure media contacts sheet is current",
+    "Step 2: Add contacts sheet ID to config",
+    "Step 3: Import the n8n workflow",
+    "Step 4: Test with a single pitch"
+  ],
+  "created": "2026-02-02",
+  "last_updated": "2026-02-02"
+}

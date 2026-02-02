@@ -1,0 +1,35 @@
+{
+  "name": "Your Workflow Name",
+  "description": "What this workflow does in one sentence",
+  "type": "workflow",
+  "status": "draft",
+  "tools": ["n8n"],
+  "schedule": "manual",
+  "steps": [
+    {"name": "Step 1", "description": "What happens first"},
+    {"name": "Step 2", "description": "What happens next"},
+    {"name": "Step 3", "description": "Final step"}
+  ],
+  "inputs": {
+    "description": "What data or triggers this workflow needs to start"
+  },
+  "outputs": {
+    "description": "What this workflow produces at the end"
+  },
+  "approvals": {
+    "enabled": false,
+    "stages": ["author"],
+    "notifications": {
+      "channel": "slack",
+      "notify_on": ["pending_review", "approved", "rejected"]
+    }
+  },
+  "setup_steps": [
+    "Step 1: Set up required API keys in .env",
+    "Step 2: Configure settings in this file",
+    "Step 3: Import the n8n workflow",
+    "Step 4: Test each step individually"
+  ],
+  "created": "2026-02-02",
+  "last_updated": "2026-02-02"
+}

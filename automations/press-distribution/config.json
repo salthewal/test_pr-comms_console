@@ -1,0 +1,36 @@
+{
+  "name": "Press Distribution",
+  "description": "Sends personalised press releases to media contact segments via email",
+  "type": "automation",
+  "status": "draft",
+  "tools": ["n8n", "google-sheets", "google-workspace", "slack"],
+  "schedule": "manual",
+  "inputs": {
+    "description": "Press release content and target contact segment",
+    "google_sheet_id": "your-contacts-sheet-id",
+    "segments": ["tech-journalists", "national-media", "trade-press", "broadcast"],
+    "email_template": "Hi {name}, I wanted to share some news from [your brand]..."
+  },
+  "outputs": {
+    "description": "Emails sent to selected contacts, logged to sheet, Slack confirmation",
+    "log_sheet": "Distribution Log",
+    "slack_channel": "#pr-alerts"
+  },
+  "approvals": {
+    "enabled": false,
+    "stages": ["author"],
+    "notifications": {
+      "channel": "slack",
+      "notify_on": ["pending_review", "approved", "rejected"]
+    }
+  },
+  "setup_steps": [
+    "Step 1: Configure Gmail API (see config/google-workspace/)",
+    "Step 2: Set your contacts sheet ID above",
+    "Step 3: Define your contact segments in the sheet",
+    "Step 4: Import the n8n workflow",
+    "Step 5: Test with a small segment before full distribution"
+  ],
+  "created": "2026-02-02",
+  "last_updated": "2026-02-02"
+}

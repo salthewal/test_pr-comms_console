@@ -1,0 +1,36 @@
+{
+  "name": "Media Mention Tracker",
+  "description": "Monitors news and web for brand mentions and sends Slack alerts",
+  "type": "agent",
+  "status": "draft",
+  "tools": ["n8n", "newsapi", "google-sheets", "slack"],
+  "schedule": "hourly",
+  "inputs": {
+    "description": "News API search results filtered by keywords",
+    "keywords": ["your-brand-name", "your-ceo-name", "your-product-name"],
+    "exclude": ["irrelevant-term"],
+    "sources": ["newsapi"]
+  },
+  "outputs": {
+    "description": "Slack alerts for each new mention, logged to Google Sheet",
+    "slack_channel": "#pr-alerts",
+    "google_sheet": "Media Mentions Log"
+  },
+  "approvals": {
+    "enabled": false,
+    "stages": ["author"],
+    "notifications": {
+      "channel": "slack",
+      "notify_on": ["pending_review", "approved", "rejected"]
+    }
+  },
+  "setup_steps": [
+    "Step 1: Add NEWSAPI_KEY to .env file",
+    "Step 2: Replace keywords above with your brand and spokesperson names",
+    "Step 3: Create a 'Media Mentions Log' Google Sheet",
+    "Step 4: Import and activate the n8n workflow",
+    "Step 5: Test with a manual run"
+  ],
+  "created": "2026-02-02",
+  "last_updated": "2026-02-02"
+}

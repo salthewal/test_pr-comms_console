@@ -1,0 +1,33 @@
+{
+  "name": "Media Monitoring",
+  "description": "Checks for new media coverage and sends Slack alerts",
+  "type": "automation",
+  "status": "draft",
+  "tools": ["n8n", "newsapi", "slack"],
+  "schedule": "hourly",
+  "inputs": {
+    "description": "News API search filtered by brand keywords",
+    "keywords": ["your-brand-name"],
+    "sources": ["newsapi"]
+  },
+  "outputs": {
+    "description": "Slack notification with headline, source, and link",
+    "slack_channel": "#pr-alerts"
+  },
+  "approvals": {
+    "enabled": false,
+    "stages": ["author"],
+    "notifications": {
+      "channel": "slack",
+      "notify_on": ["pending_review", "approved", "rejected"]
+    }
+  },
+  "setup_steps": [
+    "Step 1: Add NEWSAPI_KEY to .env",
+    "Step 2: Update keywords with your brand name",
+    "Step 3: Import and activate the n8n workflow",
+    "Step 4: Test with a manual run"
+  ],
+  "created": "2026-02-02",
+  "last_updated": "2026-02-02"
+}

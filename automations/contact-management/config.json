@@ -1,0 +1,33 @@
+{
+  "name": "Contact Management",
+  "description": "Maintains and validates media contact spreadsheet weekly",
+  "type": "automation",
+  "status": "draft",
+  "tools": ["n8n", "google-sheets", "slack"],
+  "schedule": "weekly",
+  "inputs": {
+    "description": "Reads from media contacts Google Sheet",
+    "google_sheet_id": "your-contacts-sheet-id",
+    "required_fields": ["name", "email", "outlet", "beat"]
+  },
+  "outputs": {
+    "description": "Flags issues in sheet and sends Slack summary",
+    "slack_channel": "#pr-alerts"
+  },
+  "approvals": {
+    "enabled": false,
+    "stages": ["author"],
+    "notifications": {
+      "channel": "slack",
+      "notify_on": ["pending_review", "approved", "rejected"]
+    }
+  },
+  "setup_steps": [
+    "Step 1: Set up Google Workspace API (see config/google-workspace/)",
+    "Step 2: Add your contacts sheet ID above",
+    "Step 3: Verify required_fields match your column headers",
+    "Step 4: Import and activate the n8n workflow"
+  ],
+  "created": "2026-02-02",
+  "last_updated": "2026-02-02"
+}

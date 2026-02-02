@@ -1,0 +1,35 @@
+{
+  "name": "Content Generator",
+  "description": "AI-powered drafting of press releases, social posts, and talking points",
+  "type": "agent",
+  "status": "draft",
+  "tools": ["n8n", "google-workspace", "slack"],
+  "schedule": "manual",
+  "inputs": {
+    "description": "Topic, key messages, and audience provided by user",
+    "content_types": ["press-release", "social-post", "talking-points", "media-pitch"],
+    "brand_voice": "Professional, approachable, and clear. Avoid jargon. Focus on impact and value.",
+    "target_audiences": ["media", "customers", "industry", "general-public"]
+  },
+  "outputs": {
+    "description": "Draft content saved to Google Docs, notification sent to Slack",
+    "destination": "google-docs",
+    "slack_channel": "#pr-alerts"
+  },
+  "approvals": {
+    "enabled": false,
+    "stages": ["author"],
+    "notifications": {
+      "channel": "slack",
+      "notify_on": ["pending_review", "approved", "rejected"]
+    }
+  },
+  "setup_steps": [
+    "Step 1: Configure Google Workspace API (see config/google-workspace/)",
+    "Step 2: Update brand_voice above with your actual brand guidelines",
+    "Step 3: Import and test the n8n workflow",
+    "Step 4: Try generating a sample press release"
+  ],
+  "created": "2026-02-02",
+  "last_updated": "2026-02-02"
+}
